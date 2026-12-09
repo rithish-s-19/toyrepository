@@ -1,0 +1,147 @@
+{
+  "info": {
+    "_postman_id": "d375bcfb-4b6c-44be-bc3e-968c44d404ac",
+    "name": "ToyJoy API",
+    "description": "CRUD smoke test for the MongoDB-backed toys API. Run requests in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "toyId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "List toys",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/toys"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Lists toys from MongoDB', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create toy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Demo Toy\",\n  \"emoji\": \"🎲\"\n}"
+        },
+        "url": "{{baseUrl}}/api/toys"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Creates a toy', function () {",
+              "  pm.response.to.have.status(201);",
+              "  const toy = pm.response.json().data;",
+              "  pm.expect(toy.name).to.eql('Postman Demo Toy');",
+              "  pm.expect(toy._id).to.be.a('string');",
+              "  pm.collectionVariables.set('toyId', toy._id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read created toy",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/toys/{{toyId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Reads the created toy', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data._id).to.eql(pm.collectionVariables.get('toyId'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update toy",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Postman Demo Toy\"\n}"
+        },
+        "url": "{{baseUrl}}/api/toys/{{toyId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Updates the toy', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data.name).to.eql('Updated Postman Demo Toy');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete toy",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/toys/{{toyId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Deletes the toy', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+.live-workspace-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 10px 30px rgba(31, 41, 55, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.live-workspace-copy,
+.live-workspace-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.live-workspace-copy h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.live-workspace-copy p {
+  margin: 4px 0 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.live-workspace-indicator {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.live-workspace-indicator.connected {
+  background: #10b981;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.18);
+}
+
+.live-workspace-status {
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(254, 243, 199, 0.7);
+}
+
+.live-workspace-status.connected {
+  color: #047857;
+  background: rgba(209, 250, 229, 0.75);
+}
+
+.live-workspace-console-note {
+  color: #64748b;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .live-workspace-card,
+  .live-workspace-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
