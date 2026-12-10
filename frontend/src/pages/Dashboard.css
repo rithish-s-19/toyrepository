@@ -3,13 +3,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: 0 10px 30px rgba(31, 41, 55, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  padding: 18px 24px;
+  border: 1px solid #e5e0d8;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .live-workspace-copy,
@@ -21,14 +20,15 @@
 
 .live-workspace-copy h2 {
   margin: 0;
-  color: #1e293b;
-  font-size: 16px;
-  font-weight: 700;
+  color: #1a1a1d;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 17px;
+  letter-spacing: -0.02em;
 }
 
 .live-workspace-copy p {
   margin: 4px 0 0;
-  color: #475569;
+  color: #5c5c66;
   font-size: 13px;
 }
 
@@ -37,30 +37,32 @@
   height: 10px;
   flex: 0 0 10px;
   border-radius: 50%;
-  background: #f59e0b;
+  background: #ff5a36;
 }
 
 .live-workspace-indicator.connected {
   background: #10b981;
-  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.18);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
 }
 
 .live-workspace-status {
-  color: #b45309;
+  color: #ff5a36;
   font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 9999px;
-  background: rgba(254, 243, 199, 0.7);
+  border: 1px solid rgba(255, 90, 54, 0.25);
+  background: rgba(255, 90, 54, 0.08);
 }
 
 .live-workspace-status.connected {
   color: #047857;
-  background: rgba(209, 250, 229, 0.75);
+  border-color: rgba(16, 185, 129, 0.25);
+  background: rgba(16, 185, 129, 0.1);
 }
 
 .live-workspace-console-note {
-  color: #64748b;
+  color: #5c5c66;
   font-size: 11px;
 }
 

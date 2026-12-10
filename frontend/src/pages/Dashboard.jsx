@@ -8,7 +8,7 @@ import "./Dashboard.css";
 
 function Dashboard({ toys = [], user, onLogout, onAddToCart }) {
   const userName = user?.name || "there";
-  const role = user?.role || "customer";
+  const role = user?.role === "student" ? "customer" : user?.role || "customer";
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [addedToyId, setAddedToyId] = useState(null);
@@ -82,30 +82,58 @@ function Dashboard({ toys = [], user, onLogout, onAddToCart }) {
         <Navbar user={user} />
 
         <div className="dashboard-content">
-          <div className="welcome-banner">
-            <div>
-              <h1>Welcome Back, {userName}! 👋</h1>
-              {role === "producer" ? (
-                <p>List your handcrafted toys, manage stock, and track customer orders.</p>
-              ) : role === "admin" ? (
-                <p>Oversee the ToyJoy marketplace, producers, customers, and live orders.</p>
-              ) : (
-                <p>Explore toys listed by verified producers and add your favorites to cart!</p>
-              )}
-              {(role === "admin" || role === "producer") ? (
-                <Link to="/products" className="store-button">
-                  {role === "producer" ? "Add or Manage My Toys →" : "Manage All Products →"}
+          {/* Split Editorial Hero Section */}
+          <section className="hero-split">
+            <div className="hero-copy">
+              <span className="hero-eyebrow">Curated Toy Marketplace &bull; {role}</span>
+              <h1 className="hero-title">
+                Timeless playthings crafted for curious minds, {userName}.
+              </h1>
+              <p className="hero-subtitle">
+                {role === "producer"
+                  ? "Publish your handcrafted toys, manage live inventory, and fulfill customer orders seamlessly."
+                  : role === "admin"
+                    ? "Oversee ToyJoy producers, customer orders, and marketplace security from one editorial console."
+                    : "Discover heirloom-quality toys listed directly by verified independent producers."}
+              </p>
+              <div className="hero-actions">
+                <Link
+                  to={role === "producer" || role === "admin" ? "/products" : "/cart"}
+                  className="btn-primary-cobalt"
+                >
+                  {role === "producer" ? "Open Producer Studio →" : role === "admin" ? "Manage All Toys →" : "Go to Shopping Cart →"}
                 </Link>
-              ) : (
-                <Link to="/cart" className="store-button">
-                  View Shopping Cart →
+                <Link to="/categories" className="btn-outline-editorial">
+                  Explore Categories
                 </Link>
-              )}
+              </div>
             </div>
-            <div className="welcome-image">
-              🧸 🚗 🎁
+
+            <div className="hero-showcase-frame">
+              <div className="hero-showcase-grid">
+                <div className="showcase-tile">
+                  <span className="showcase-emoji">🧸</span>
+                  <span>Plush</span>
+                </div>
+                <div className="showcase-tile">
+                  <span className="showcase-emoji">🚗</span>
+                  <span>Vehicles</span>
+                </div>
+                <div className="showcase-tile">
+                  <span className="showcase-emoji">🧩</span>
+                  <span>STEM</span>
+                </div>
+                <div className="showcase-tile">
+                  <span className="showcase-emoji">🎁</span>
+                  <span>Gifts</span>
+                </div>
+              </div>
+              <div className="hero-showcase-caption">
+                <span>Featured Collection</span>
+                <strong>{toys.length} Active Listings</strong>
+              </div>
             </div>
-          </div>
+          </section>
 
           <section className="stats-grid">
             <div className="stat-card">
@@ -156,7 +184,7 @@ function Dashboard({ toys = [], user, onLogout, onAddToCart }) {
 
           <section className="dashboard-card">
             <div className="card-heading">
-              <h3>🛍️ ToyJoy Storefront Catalog</h3>
+              <h3>ToyJoy Storefront Catalog</h3>
               {(role === "admin" || role === "producer") && (
                 <Link to="/products" className="view-all-link">
                   + List New Toy &rarr;
@@ -227,7 +255,7 @@ function Dashboard({ toys = [], user, onLogout, onAddToCart }) {
                             ? "Out of Stock"
                             : addedToyId === toy.id
                               ? "✓ Added to Cart"
-                              : "🛒 Add to Cart"}
+                              : "Add to Cart"}
                         </button>
                       )}
                     </article>

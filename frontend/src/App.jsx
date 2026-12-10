@@ -78,7 +78,13 @@ function App() {
     let isMounted = true;
     getProfileApi()
       .then((profile) => {
-        if (isMounted) setUser(profile);
+        if (isMounted) {
+          if (profile && (profile.id || profile._id) && profile.email) {
+            setUser(profile);
+          } else {
+            setUser(null);
+          }
+        }
       })
       .catch(() => {
         if (isMounted) setUser(null);
@@ -260,13 +266,7 @@ function App() {
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route
               path="/login"
-              element={
-                <Login
-                  onLogin={handleLogin}
-                  currentUser={user}
-                  onLogout={handleLogout}
-                />
-              }
+              element={<Login onLogin={handleLogin} />}
             />
             <Route
               path="/register"

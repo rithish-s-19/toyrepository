@@ -5,7 +5,7 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 import loginSchema from "../lib/authSchema";
 import { loginApi } from "../lib/api";
 
-function Login({ onLogin, currentUser, onLogout }) {
+function Login({ onLogin }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [authError, setAuthError] = useState("");
@@ -48,7 +48,7 @@ function Login({ onLogin, currentUser, onLogout }) {
       <div className="login-card">
         <div className="login-header">
           <div className="login-logo-icon">🧸</div>
-          <h2>Toy<span>Joy</span> Unified Portal</h2>
+          <h2>Toy<span>Joy</span></h2>
           <p>Sign in with your Admin, Producer, or Customer account.</p>
         </div>
 
@@ -56,33 +56,6 @@ function Login({ onLogin, currentUser, onLogout }) {
           <Link to="/login" className="auth-tab active">Sign In</Link>
           <Link to="/register" className="auth-tab">Register</Link>
         </div>
-
-        {currentUser && (
-          <div className="login-session-banner" role="status">
-            <div>
-              Signed in as <strong>{currentUser.name}</strong>{" "}
-              <span className={`role-pill role-${currentUser.role}`}>
-                {currentUser.role}
-              </span>
-            </div>
-            <div className="login-session-actions">
-              <button
-                type="button"
-                className="session-continue-btn"
-                onClick={() => navigate("/dashboard")}
-              >
-                Go to Dashboard →
-              </button>
-              <button
-                type="button"
-                className="session-switch-btn"
-                onClick={() => onLogout && onLogout()}
-              >
-                Switch Account
-              </button>
-            </div>
-          </div>
-        )}
 
         {location.state?.registered && (
           <div className="login-success-message" role="status">
@@ -136,12 +109,12 @@ function Login({ onLogin, currentUser, onLogout }) {
             className="login-submit-btn"
             disabled={isLoading}
           >
-            {isLoading ? "Signing in..." : "Sign In to Dashboard →"}
+            {isLoading ? "Signing in..." : "Sign In →"}
           </button>
         </form>
 
         <div className="login-footer-links">
-          <Link to="/register">Don&apos;t have an account? Create one</Link>
+          <Link to="/register">New to ToyJoy? Create an account</Link>
         </div>
       </div>
     </div>

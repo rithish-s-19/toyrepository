@@ -125,10 +125,15 @@ apiClient.interceptors.response.use(
     } else if (error.response) {
       // Server responded with an error status
       const status = error.response.status;
-      if (status === 401) friendlyMessage = "Session expired. Please log in again.";
+      const serverMsg = error.response.data?.message;
+      if (serverMsg) friendlyMessage = serverMsg;
+      else if (status === 400) friendlyMessage = "Invalid request. Please check your input.";
+      else if (status === 401) friendlyMessage = "Session expired. Please log in again.";
       else if (status === 403) friendlyMessage = "You do not have permission to perform this action.";
       else if (status === 404) friendlyMessage = "Requested resource was not found.";
-      else if (status >= 500) friendlyMessage = "Internal server error. Please try again later.";
+      else if (status === 502 || status === 503 || status === 504) {
+        friendlyMessage = "Backend server is waking up. Please wait a few seconds and try again.";
+      } else if (status >= 500) friendlyMessage = "Internal server error. Please try again later.";
     } else if (error.request) {
       // Network failure / timeout
       friendlyMessage = "Network error: Unable to reach the server. Please check your connection.";
