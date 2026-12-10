@@ -27,41 +27,44 @@ describe("Toys & Orders CRUD Routes", () => {
   beforeAll(async () => {
     await connectDB();
 
-    await request(app).post("/api/users/register").send({
-      name: "Producer One",
-      email: producer1Email,
-      password: "password123",
-      role: "producer"
-    });
-    await request(app).post("/api/users/register").send({
-      name: "Producer Two",
-      email: producer2Email,
-      password: "password123",
-      role: "producer"
-    });
-    await request(app).post("/api/users/register").send({
-      name: "Customer One",
-      email: customerEmail,
-      password: "password123",
-      role: "customer"
-    });
+    await Promise.all([
+      request(app).post("/api/users/register").send({
+        name: "Producer One",
+        email: producer1Email,
+        password: "password123",
+        role: "producer"
+      }),
+      request(app).post("/api/users/register").send({
+        name: "Producer Two",
+        email: producer2Email,
+        password: "password123",
+        role: "producer"
+      }),
+      request(app).post("/api/users/register").send({
+        name: "Customer One",
+        email: customerEmail,
+        password: "password123",
+        role: "customer"
+      })
+    ]);
 
-    const p1 = await request(app).post("/api/users/login").send({
-      email: producer1Email,
-      password: "password123"
-    });
+    const [p1, p2, c1] = await Promise.all([
+      request(app).post("/api/users/login").send({
+        email: producer1Email,
+        password: "password123"
+      }),
+      request(app).post("/api/users/login").send({
+        email: producer2Email,
+        password: "password123"
+      }),
+      request(app).post("/api/users/login").send({
+        email: customerEmail,
+        password: "password123"
+      })
+    ]);
+
     producer1Cookie = p1.headers["set-cookie"][0].split(";")[0];
-
-    const p2 = await request(app).post("/api/users/login").send({
-      email: producer2Email,
-      password: "password123"
-    });
     producer2Cookie = p2.headers["set-cookie"][0].split(";")[0];
-
-    const c1 = await request(app).post("/api/users/login").send({
-      email: customerEmail,
-      password: "password123"
-    });
     customerCookie = c1.headers["set-cookie"][0].split(";")[0];
   });
 
