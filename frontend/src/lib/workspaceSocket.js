@@ -1,7 +1,11 @@
 import { io } from "socket.io-client";
 
+const SOCKET_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? "https://toyrepository.onrender.com" : window.location.origin);
+
 export const workspaceSocket = io(
-  import.meta.env.VITE_API_BASE_URL || window.location.origin,
+  SOCKET_BASE_URL,
   {
     withCredentials: true,
     autoConnect: false,

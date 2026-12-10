@@ -4,8 +4,16 @@ import axios from "axios";
  * List of authorized domains for secure API requests.
  * Includes local dev environments and official toy e-commerce backend domains.
  */
-function getConfiguredApiHost() {
+function getApiBaseUrl() {
   const configured = import.meta.env.VITE_API_BASE_URL;
+  if (configured && configured.trim()) {
+    return configured.trim().replace(/\/+$/, "");
+  }
+  return import.meta.env.PROD ? "https://toyrepository.onrender.com" : "";
+}
+
+function getConfiguredApiHost() {
+  const configured = getApiBaseUrl();
   if (!configured) return null;
   try {
     return new URL(configured).hostname.toLowerCase();
@@ -80,8 +88,8 @@ export function isDomainWhitelisted(url) {
  * Pre-configured Axios instance with security defaults.
  */
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "",
-  timeout: 10000,
+  baseURL: getApiBaseUrl(),
+  timeout: 45000,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
