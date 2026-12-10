@@ -42,6 +42,11 @@ function Register() {
           <p>Join as a Customer to shop toys or as a Producer to list &amp; sell toys.</p>
         </div>
 
+        <div className="auth-tabs">
+          <Link to="/login" className="auth-tab">Sign In</Link>
+          <Link to="/register" className="auth-tab active">Register</Link>
+        </div>
+
         {authError && <div className="login-alert-error" role="alert">⚠️ {authError}</div>}
 
         <form onSubmit={handleSubmit(onSubmit)} className="login-form" noValidate>

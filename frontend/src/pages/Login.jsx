@@ -5,7 +5,7 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 import loginSchema from "../lib/authSchema";
 import { loginApi } from "../lib/api";
 
-function Login({ onLogin }) {
+function Login({ onLogin, currentUser, onLogout }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [authError, setAuthError] = useState("");
@@ -51,6 +51,38 @@ function Login({ onLogin }) {
           <h2>Toy<span>Joy</span> Unified Portal</h2>
           <p>Sign in with your Admin, Producer, or Customer account.</p>
         </div>
+
+        <div className="auth-tabs">
+          <Link to="/login" className="auth-tab active">Sign In</Link>
+          <Link to="/register" className="auth-tab">Register</Link>
+        </div>
+
+        {currentUser && (
+          <div className="login-session-banner" role="status">
+            <div>
+              Signed in as <strong>{currentUser.name}</strong>{" "}
+              <span className={`role-pill role-${currentUser.role}`}>
+                {currentUser.role}
+              </span>
+            </div>
+            <div className="login-session-actions">
+              <button
+                type="button"
+                className="session-continue-btn"
+                onClick={() => navigate("/dashboard")}
+              >
+                Go to Dashboard →
+              </button>
+              <button
+                type="button"
+                className="session-switch-btn"
+                onClick={() => onLogout && onLogout()}
+              >
+                Switch Account
+              </button>
+            </div>
+          </div>
+        )}
 
         {location.state?.registered && (
           <div className="login-success-message" role="status">
@@ -109,7 +141,7 @@ function Login({ onLogin }) {
         </form>
 
         <div className="login-footer-links">
-          <Link to="/register">Create an account</Link>
+          <Link to="/register">Don&apos;t have an account? Create one</Link>
         </div>
       </div>
     </div>

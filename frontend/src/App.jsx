@@ -30,7 +30,10 @@ import {
 } from "./lib/api";
 import "./App.css";
 
-function RequireAuth({ user }) {
+function RequireAuth({ user, isLoadingAuth }) {
+  if (isLoadingAuth) {
+    return <div className="auth-loading" role="status">Checking your session...</div>;
+  }
   return user ? <Outlet /> : <Navigate to="/login" replace />;
 }
 
@@ -247,10 +250,6 @@ function App() {
     );
   }
 
-  if (isLoadingAuth) {
-    return <div className="auth-loading" role="status">Checking your session...</div>;
-  }
-
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -258,14 +257,15 @@ function App() {
       <BrowserRouter>
         <ErrorBoundary>
           <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
             <Route
               path="/login"
               element={
-                user ? (
-                  <Navigate to="/dashboard" replace />
-                ) : (
-                  <Login onLogin={handleLogin} />
-                )
+                <Login
+                  onLogin={handleLogin}
+                  currentUser={user}
+                  onLogout={handleLogout}
+                />
               }
             />
             <Route
@@ -278,8 +278,7 @@ function App() {
                 )
               }
             />
-            <Route element={<RequireAuth user={user} />}>
-              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route element={<RequireAuth user={user} isLoadingAuth={isLoadingAuth} />}>
               <Route
                 path="/dashboard"
                 element={

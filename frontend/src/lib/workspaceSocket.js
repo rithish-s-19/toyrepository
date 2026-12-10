@@ -5,7 +5,7 @@ export const workspaceSocket = io(
   {
     withCredentials: true,
     autoConnect: false,
-    transports: ["websocket", "polling"],
+    transports: ["polling", "websocket"],
     reconnectionAttempts: 3,
     reconnectionDelay: 3000,
     timeout: 5000

@@ -2030,6 +2030,88 @@ body {
   transform: translateX(3px);
 }
 
+/* Auth Tabs & Session Banner */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(241, 245, 249, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  margin-bottom: 18px;
+}
+
+.auth-tab {
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: #e11d48;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.login-session-banner {
+  background: rgba(236, 253, 245, 0.82);
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #065f46;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-session-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.session-continue-btn {
+  flex: 1;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.session-switch-btn {
+  padding: 7px 12px;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-success-message {
+  background: rgba(236, 253, 245, 0.85);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+
 
 
 
