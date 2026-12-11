@@ -42,6 +42,12 @@ export function isOriginAllowed(origin) {
   }
 
   if (
+    /^https:\/\/toyrepository(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalized)
+  ) {
+    return true;
+  }
+
+  if (
     process.env.ALLOW_VERCEL_PREVIEWS === "true" &&
     /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)
   ) {
