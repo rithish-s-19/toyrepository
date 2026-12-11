@@ -1,0 +1,37 @@
+name: PulseWorks AI CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:  
+      - main
+
+jobs:
+  frontend-build:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend packages
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+        env:
+          VITE_API_URL : https://toyrepository.onrender.com
+          VITE_SOCKET_URL : https://toyrepository.onrender.com
